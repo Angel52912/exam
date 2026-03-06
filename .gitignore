@@ -1,0 +1,9 @@
+# .NET Core/VS code gitignore
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.sln.docstates
+.DS_Store

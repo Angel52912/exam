@@ -1,0 +1,42 @@
+-- 01_CREATE_FOODCAMPUS.SQL: ESTRUCTURA DDL (CONSOLIDADA)
+-- REGLA: DECIMAL(19,4) PARA MONETARIOS, VARCHAR PARA FOLIOS.
+
+CREATE TABLE Customers (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    Nombre VARCHAR(100) NOT NULL,
+    Email VARCHAR(150) NOT NULL UNIQUE
+);
+
+CREATE TABLE Restaurantes (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    Nombre VARCHAR(100) NOT NULL,
+    Especialidad VARCHAR(100) NOT NULL,
+    HorarioApertura TIME NOT NULL,
+    HorarioCierre TIME NOT NULL
+);
+
+CREATE TABLE Products (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    Nombre VARCHAR(100) NOT NULL,
+    Stock INT NOT NULL,
+    Precio DECIMAL(19,4) NOT NULL
+);
+
+CREATE TABLE Pedidos (
+    IdPedido INT PRIMARY KEY IDENTITY(1,1),
+    IdUsuario INT NOT NULL,
+    FechaHora DATETIME NOT NULL,
+    CostoEnvio DECIMAL(19,4) NOT NULL,
+    CONSTRAINT FK_Pedidos_Customers FOREIGN KEY (IdUsuario) REFERENCES Customers(Id)
+);
+
+CREATE TABLE DetallesPedidos (
+    IdDetalle INT PRIMARY KEY IDENTITY(1,1),
+    IdPedido INT NOT NULL,
+    IdProducto INT NOT NULL,
+    NombreProducto VARCHAR(100) NOT NULL,
+    Cantidad INT NOT NULL,
+    Subtotal DECIMAL(19,4) NOT NULL,
+    CONSTRAINT FK_Detalles_Pedidos FOREIGN KEY (IdPedido) REFERENCES Pedidos(IdPedido),
+    CONSTRAINT FK_Detalles_Products FOREIGN KEY (IdProducto) REFERENCES Products(Id)
+);
